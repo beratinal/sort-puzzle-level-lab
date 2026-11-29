@@ -1,0 +1,4 @@
+<!-- Keep the level pack DTOs intact under managed code stripping (JsonUtility uses reflection). -->
+<linker>
+  <assembly fullname="SortPuzzle.Core" preserve="all"/>
+</linker>
