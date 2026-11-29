@@ -27,3 +27,11 @@ python -m venv .venv
 pip install -r requirements.txt
 python -m pytest
 ```
+
+Solve a level (lanes bottom -> top, `-` = empty lane):
+```bash
+python -m sortlab solve "ABC ABC ABC - -"
+# min moves : 8
+#     1. lane 0 -> lane 3
+#     ...
+```
