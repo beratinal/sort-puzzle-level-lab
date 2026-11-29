@@ -1,0 +1,16 @@
+# Normalize line endings in the repo (LF), let Git convert on checkout.
+* text=auto eol=lf
+
+# Unity YAML assets should be merged as text
+*.unity     text eol=lf
+*.prefab    text eol=lf
+*.asset     text eol=lf
+*.meta      text eol=lf
+
+# Binary files
+*.png  binary
+*.jpg  binary
+*.gif  binary
+*.ttf  binary
+*.otf  binary
+*.tgz  binary
