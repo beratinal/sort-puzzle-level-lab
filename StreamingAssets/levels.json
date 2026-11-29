@@ -1,0 +1,3927 @@
+{
+  "version": 1,
+  "generator": "sortlab 0.1.0",
+  "baseSeed": 2025,
+  "botTrials": 1000,
+  "botCapFactor": 5,
+  "scoreWeights": {
+    "minMoves": 0.4,
+    "botFailure": 0.4,
+    "deadEndRatio": 0.2
+  },
+  "levels": [
+    {
+      "id": 1,
+      "seed": 3031,
+      "colors": 3,
+      "capacity": 3,
+      "empty": 1,
+      "lanes": [
+        {
+          "cars": [
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "cars": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "cars": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "optimalMoves": 7,
+      "stars": {
+        "three": 7,
+        "two": 11
+      },
+      "metrics": {
+        "states": 20,
+        "branchingFactor": 1.5789,
+        "deadEndRatio": 0.0,
+        "stuckRatio": 0.0,
+        "botWinRate": 1.0,
+        "botMoveCap": 35
+      },
+      "difficulty": 5.3023,
+      "spike": false
+    },
+    {
+      "id": 2,
+      "seed": 2028,
+      "colors": 3,
+      "capacity": 3,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "cars": [
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "cars": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        }
+      ],
+      "optimalMoves": 8,
+      "stars": {
+        "three": 8,
+        "two": 12
+      },
+      "metrics": {
+        "states": 62,
+        "branchingFactor": 2.9016,
+        "deadEndRatio": 0.0,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.948,
+        "botMoveCap": 40
+      },
+      "difficulty": 8.2791,
+      "spike": false
+    },
+    {
+      "id": 3,
+      "seed": 4034,
+      "colors": 4,
+      "capacity": 3,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            3,
+            2,
+            1
+          ]
+        },
+        {
+          "cars": [
+            2,
+            0,
+            3
+          ]
+        },
+        {
+          "cars": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "cars": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 5
+        }
+      ],
+      "optimalMoves": 9,
+      "stars": {
+        "three": 9,
+        "two": 14
+      },
+      "metrics": {
+        "states": 172,
+        "branchingFactor": 3.0877,
+        "deadEndRatio": 0.0,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.934,
+        "botMoveCap": 45
+      },
+      "difficulty": 11.4419,
+      "spike": false
+    },
+    {
+      "id": 4,
+      "seed": 4031,
+      "colors": 4,
+      "capacity": 3,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "cars": [
+            2,
+            1,
+            0
+          ]
+        },
+        {
+          "cars": [
+            1,
+            0,
+            3
+          ]
+        },
+        {
+          "cars": [
+            3,
+            2,
+            2
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        }
+      ],
+      "optimalMoves": 10,
+      "stars": {
+        "three": 10,
+        "two": 15
+      },
+      "metrics": {
+        "states": 243,
+        "branchingFactor": 3.2645,
+        "deadEndRatio": 0.0,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.917,
+        "botMoveCap": 50
+      },
+      "difficulty": 14.5116,
+      "spike": false
+    },
+    {
+      "id": 5,
+      "seed": 13034,
+      "colors": 4,
+      "capacity": 4,
+      "empty": 1,
+      "lanes": [
+        {
+          "cars": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "cars": [
+            0,
+            3,
+            2,
+            3
+          ]
+        },
+        {
+          "cars": [
+            3,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "cars": [
+            2,
+            2,
+            3,
+            2
+          ]
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        }
+      ],
+      "optimalMoves": 11,
+      "stars": {
+        "three": 11,
+        "two": 17
+      },
+      "metrics": {
+        "states": 80,
+        "branchingFactor": 1.7089,
+        "deadEndRatio": 0.0,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.905,
+        "botMoveCap": 55
+      },
+      "difficulty": 17.6744,
+      "spike": false
+    },
+    {
+      "id": 6,
+      "seed": 7027,
+      "colors": 5,
+      "capacity": 3,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "cars": [
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "cars": [
+            3,
+            4,
+            0
+          ]
+        },
+        {
+          "cars": [
+            1,
+            4,
+            0
+          ]
+        },
+        {
+          "cars": [
+            4,
+            2,
+            2
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "to": 1
+        },
+        {
+          "from": 4,
+          "to": 1
+        },
+        {
+          "from": 4,
+          "to": 6
+        }
+      ],
+      "optimalMoves": 12,
+      "stars": {
+        "three": 12,
+        "two": 18
+      },
+      "metrics": {
+        "states": 431,
+        "branchingFactor": 3.3814,
+        "deadEndRatio": 0.0,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.924,
+        "botMoveCap": 60
+      },
+      "difficulty": 19.5349,
+      "spike": false
+    },
+    {
+      "id": 7,
+      "seed": 7032,
+      "colors": 5,
+      "capacity": 3,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            3,
+            4,
+            4
+          ]
+        },
+        {
+          "cars": [
+            0,
+            3,
+            3
+          ]
+        },
+        {
+          "cars": [
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "cars": [
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "cars": [
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 6
+        },
+        {
+          "from": 0,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "optimalMoves": 12,
+      "stars": {
+        "three": 12,
+        "two": 18
+      },
+      "metrics": {
+        "states": 381,
+        "branchingFactor": 3.3526,
+        "deadEndRatio": 0.0,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.85,
+        "botMoveCap": 60
+      },
+      "difficulty": 24.093,
+      "spike": false
+    },
+    {
+      "id": 8,
+      "seed": 7025,
+      "colors": 5,
+      "capacity": 3,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            1,
+            4,
+            0
+          ]
+        },
+        {
+          "cars": [
+            4,
+            1,
+            2
+          ]
+        },
+        {
+          "cars": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "cars": [
+            2,
+            3,
+            0
+          ]
+        },
+        {
+          "cars": [
+            4,
+            0,
+            3
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 6
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        }
+      ],
+      "optimalMoves": 12,
+      "stars": {
+        "three": 12,
+        "two": 18
+      },
+      "metrics": {
+        "states": 532,
+        "branchingFactor": 3.1017,
+        "deadEndRatio": 0.0038,
+        "stuckRatio": 0.0019,
+        "botWinRate": 0.858,
+        "botMoveCap": 60
+      },
+      "difficulty": 27.3488,
+      "spike": false
+    },
+    {
+      "id": 9,
+      "seed": 7034,
+      "colors": 5,
+      "capacity": 3,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            4,
+            2,
+            3
+          ]
+        },
+        {
+          "cars": [
+            1,
+            3,
+            0
+          ]
+        },
+        {
+          "cars": [
+            3,
+            2,
+            0
+          ]
+        },
+        {
+          "cars": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "cars": [
+            4,
+            1,
+            4
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 6
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "to": 0
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 0
+        }
+      ],
+      "optimalMoves": 12,
+      "stars": {
+        "three": 12,
+        "two": 18
+      },
+      "metrics": {
+        "states": 707,
+        "branchingFactor": 3.0935,
+        "deadEndRatio": 0.0113,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.851,
+        "botMoveCap": 60
+      },
+      "difficulty": 29.8605,
+      "spike": false
+    },
+    {
+      "id": 10,
+      "seed": 11030,
+      "colors": 6,
+      "capacity": 3,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "cars": [
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "cars": [
+            5,
+            4,
+            4
+          ]
+        },
+        {
+          "cars": [
+            2,
+            5,
+            1
+          ]
+        },
+        {
+          "cars": [
+            5,
+            2,
+            0
+          ]
+        },
+        {
+          "cars": [
+            2,
+            0,
+            1
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 5,
+          "to": 6
+        },
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 7
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 6
+        },
+        {
+          "from": 5,
+          "to": 0
+        },
+        {
+          "from": 4,
+          "to": 0
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 7
+        },
+        {
+          "from": 2,
+          "to": 7
+        },
+        {
+          "from": 2,
+          "to": 4
+        }
+      ],
+      "optimalMoves": 13,
+      "stars": {
+        "three": 13,
+        "two": 20
+      },
+      "metrics": {
+        "states": 911,
+        "branchingFactor": 3.3176,
+        "deadEndRatio": 0.0066,
+        "stuckRatio": 0.0066,
+        "botWinRate": 0.822,
+        "botMoveCap": 65
+      },
+      "difficulty": 32.9302,
+      "spike": false
+    },
+    {
+      "id": 11,
+      "seed": 6031,
+      "colors": 5,
+      "capacity": 3,
+      "empty": 3,
+      "lanes": [
+        {
+          "cars": [
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "cars": [
+            1,
+            4,
+            3
+          ]
+        },
+        {
+          "cars": [
+            4,
+            1,
+            0
+          ]
+        },
+        {
+          "cars": [
+            4,
+            2,
+            2
+          ]
+        },
+        {
+          "cars": [
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 2
+        }
+      ],
+      "optimalMoves": 12,
+      "stars": {
+        "three": 12,
+        "two": 18
+      },
+      "metrics": {
+        "states": 1178,
+        "branchingFactor": 5.2804,
+        "deadEndRatio": 0.0,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.456,
+        "botMoveCap": 60
+      },
+      "difficulty": 36.0,
+      "spike": false
+    },
+    {
+      "id": 12,
+      "seed": 11026,
+      "colors": 6,
+      "capacity": 3,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "cars": [
+            3,
+            0,
+            4
+          ]
+        },
+        {
+          "cars": [
+            0,
+            5,
+            1
+          ]
+        },
+        {
+          "cars": [
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "cars": [
+            4,
+            3,
+            4
+          ]
+        },
+        {
+          "cars": [
+            5,
+            5,
+            1
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 7
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 6
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 4,
+          "to": 7
+        },
+        {
+          "from": 4,
+          "to": 1
+        },
+        {
+          "from": 4,
+          "to": 7
+        },
+        {
+          "from": 5,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "optimalMoves": 13,
+      "stars": {
+        "three": 13,
+        "two": 20
+      },
+      "metrics": {
+        "states": 763,
+        "branchingFactor": 3.1365,
+        "deadEndRatio": 0.0131,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.683,
+        "botMoveCap": 65
+      },
+      "difficulty": 38.9767,
+      "spike": false
+    },
+    {
+      "id": 13,
+      "seed": 13025,
+      "colors": 4,
+      "capacity": 4,
+      "empty": 1,
+      "lanes": [
+        {
+          "cars": [
+            3,
+            3,
+            2,
+            0
+          ]
+        },
+        {
+          "cars": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "cars": [
+            2,
+            1,
+            0,
+            2
+          ]
+        },
+        {
+          "cars": [
+            0,
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        }
+      ],
+      "optimalMoves": 11,
+      "stars": {
+        "three": 11,
+        "two": 17
+      },
+      "metrics": {
+        "states": 51,
+        "branchingFactor": 1.8,
+        "deadEndRatio": 0.0784,
+        "stuckRatio": 0.0392,
+        "botWinRate": 0.524,
+        "botMoveCap": 55
+      },
+      "difficulty": 42.1395,
+      "spike": false
+    },
+    {
+      "id": 14,
+      "seed": 14028,
+      "colors": 7,
+      "capacity": 3,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            5,
+            4,
+            0
+          ]
+        },
+        {
+          "cars": [
+            2,
+            2,
+            0
+          ]
+        },
+        {
+          "cars": [
+            5,
+            6,
+            0
+          ]
+        },
+        {
+          "cars": [
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "cars": [
+            1,
+            6,
+            3
+          ]
+        },
+        {
+          "cars": [
+            1,
+            1,
+            3
+          ]
+        },
+        {
+          "cars": [
+            5,
+            6,
+            4
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 5,
+          "to": 7
+        },
+        {
+          "from": 4,
+          "to": 7
+        },
+        {
+          "from": 4,
+          "to": 8
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 7
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 8
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 6,
+          "to": 3
+        },
+        {
+          "from": 6,
+          "to": 8
+        },
+        {
+          "from": 6,
+          "to": 2
+        }
+      ],
+      "optimalMoves": 15,
+      "stars": {
+        "three": 15,
+        "two": 23
+      },
+      "metrics": {
+        "states": 1345,
+        "branchingFactor": 3.4821,
+        "deadEndRatio": 0.0119,
+        "stuckRatio": 0.0074,
+        "botWinRate": 0.674,
+        "botMoveCap": 75
+      },
+      "difficulty": 45.2093,
+      "spike": false
+    },
+    {
+      "id": 15,
+      "seed": 8033,
+      "colors": 4,
+      "capacity": 4,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            1,
+            3,
+            0,
+            2
+          ]
+        },
+        {
+          "cars": [
+            2,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "cars": [
+            0,
+            3,
+            3,
+            1
+          ]
+        },
+        {
+          "cars": [
+            2,
+            3,
+            2,
+            0
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 1
+        }
+      ],
+      "optimalMoves": 14,
+      "stars": {
+        "three": 14,
+        "two": 21
+      },
+      "metrics": {
+        "states": 986,
+        "branchingFactor": 3.4487,
+        "deadEndRatio": 0.0,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.377,
+        "botMoveCap": 70
+      },
+      "difficulty": 48.4651,
+      "spike": false
+    },
+    {
+      "id": 16,
+      "seed": 14034,
+      "colors": 7,
+      "capacity": 3,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            6,
+            2,
+            2
+          ]
+        },
+        {
+          "cars": [
+            5,
+            0,
+            1
+          ]
+        },
+        {
+          "cars": [
+            4,
+            2,
+            3
+          ]
+        },
+        {
+          "cars": [
+            6,
+            0,
+            1
+          ]
+        },
+        {
+          "cars": [
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "cars": [
+            3,
+            5,
+            4
+          ]
+        },
+        {
+          "cars": [
+            4,
+            6,
+            5
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 4,
+          "to": 7
+        },
+        {
+          "from": 1,
+          "to": 7
+        },
+        {
+          "from": 3,
+          "to": 7
+        },
+        {
+          "from": 0,
+          "to": 8
+        },
+        {
+          "from": 0,
+          "to": 8
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 6,
+          "to": 1
+        },
+        {
+          "from": 6,
+          "to": 0
+        },
+        {
+          "from": 5,
+          "to": 6
+        },
+        {
+          "from": 5,
+          "to": 1
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 8
+        },
+        {
+          "from": 2,
+          "to": 6
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        }
+      ],
+      "optimalMoves": 17,
+      "stars": {
+        "three": 17,
+        "two": 26
+      },
+      "metrics": {
+        "states": 2175,
+        "branchingFactor": 3.1725,
+        "deadEndRatio": 0.0303,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.698,
+        "botMoveCap": 85
+      },
+      "difficulty": 51.2558,
+      "spike": false
+    },
+    {
+      "id": 17,
+      "seed": 12035,
+      "colors": 5,
+      "capacity": 4,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            2,
+            3,
+            1,
+            4
+          ]
+        },
+        {
+          "cars": [
+            0,
+            1,
+            4,
+            2
+          ]
+        },
+        {
+          "cars": [
+            4,
+            2,
+            2,
+            0
+          ]
+        },
+        {
+          "cars": [
+            1,
+            3,
+            4,
+            0
+          ]
+        },
+        {
+          "cars": [
+            3,
+            0,
+            3,
+            1
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 6
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "to": 1
+        },
+        {
+          "from": 4,
+          "to": 2
+        }
+      ],
+      "optimalMoves": 19,
+      "stars": {
+        "three": 19,
+        "two": 29
+      },
+      "metrics": {
+        "states": 2894,
+        "branchingFactor": 3.3788,
+        "deadEndRatio": 0.0,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.457,
+        "botMoveCap": 95
+      },
+      "difficulty": 54.6047,
+      "spike": false
+    },
+    {
+      "id": 18,
+      "seed": 9030,
+      "colors": 5,
+      "capacity": 3,
+      "empty": 1,
+      "lanes": [
+        {
+          "cars": [
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "cars": [
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "cars": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "cars": [
+            2,
+            1,
+            4
+          ]
+        },
+        {
+          "cars": [
+            4,
+            3,
+            4
+          ]
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "to": 0
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 1
+        }
+      ],
+      "optimalMoves": 10,
+      "stars": {
+        "three": 10,
+        "two": 15
+      },
+      "metrics": {
+        "states": 31,
+        "branchingFactor": 1.5,
+        "deadEndRatio": 0.2581,
+        "stuckRatio": 0.0968,
+        "botWinRate": 0.212,
+        "botMoveCap": 50
+      },
+      "difficulty": 57.7674,
+      "spike": false
+    },
+    {
+      "id": 19,
+      "seed": 9026,
+      "colors": 5,
+      "capacity": 3,
+      "empty": 1,
+      "lanes": [
+        {
+          "cars": [
+            0,
+            3,
+            2
+          ]
+        },
+        {
+          "cars": [
+            1,
+            4,
+            2
+          ]
+        },
+        {
+          "cars": [
+            3,
+            0,
+            3
+          ]
+        },
+        {
+          "cars": [
+            0,
+            2,
+            4
+          ]
+        },
+        {
+          "cars": [
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "optimalMoves": 13,
+      "stars": {
+        "three": 13,
+        "two": 20
+      },
+      "metrics": {
+        "states": 77,
+        "branchingFactor": 1.8289,
+        "deadEndRatio": 0.1299,
+        "stuckRatio": 0.0649,
+        "botWinRate": 0.33,
+        "botMoveCap": 65
+      },
+      "difficulty": 60.4651,
+      "spike": false
+    },
+    {
+      "id": 20,
+      "seed": 12032,
+      "colors": 5,
+      "capacity": 4,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            2,
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "cars": [
+            0,
+            0,
+            4,
+            0
+          ]
+        },
+        {
+          "cars": [
+            1,
+            1,
+            2,
+            0
+          ]
+        },
+        {
+          "cars": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "cars": [
+            2,
+            1,
+            3,
+            4
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 6,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 0,
+          "to": 6
+        },
+        {
+          "from": 0,
+          "to": 6
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "to": 0
+        }
+      ],
+      "optimalMoves": 16,
+      "stars": {
+        "three": 16,
+        "two": 24
+      },
+      "metrics": {
+        "states": 1543,
+        "branchingFactor": 3.9241,
+        "deadEndRatio": 0.013,
+        "stuckRatio": 0.0045,
+        "botWinRate": 0.292,
+        "botMoveCap": 80
+      },
+      "difficulty": 63.6279,
+      "spike": false
+    },
+    {
+      "id": 21,
+      "seed": 12027,
+      "colors": 5,
+      "capacity": 4,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            0,
+            2,
+            1,
+            3
+          ]
+        },
+        {
+          "cars": [
+            0,
+            3,
+            4,
+            3
+          ]
+        },
+        {
+          "cars": [
+            0,
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "cars": [
+            1,
+            4,
+            1,
+            4
+          ]
+        },
+        {
+          "cars": [
+            2,
+            3,
+            2,
+            2
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 6
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "to": 1
+        },
+        {
+          "from": 4,
+          "to": 1
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 1
+        }
+      ],
+      "optimalMoves": 18,
+      "stars": {
+        "three": 18,
+        "two": 27
+      },
+      "metrics": {
+        "states": 3005,
+        "branchingFactor": 4.0606,
+        "deadEndRatio": 0.0156,
+        "stuckRatio": 0.0003,
+        "botWinRate": 0.359,
+        "botMoveCap": 90
+      },
+      "difficulty": 66.5116,
+      "spike": false
+    },
+    {
+      "id": 22,
+      "seed": 15034,
+      "colors": 6,
+      "capacity": 4,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            0,
+            5,
+            1,
+            4
+          ]
+        },
+        {
+          "cars": [
+            5,
+            0,
+            3,
+            2
+          ]
+        },
+        {
+          "cars": [
+            5,
+            4,
+            4,
+            5
+          ]
+        },
+        {
+          "cars": [
+            0,
+            0,
+            3,
+            3
+          ]
+        },
+        {
+          "cars": [
+            2,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "cars": [
+            1,
+            3,
+            1,
+            4
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 0,
+          "to": 7
+        },
+        {
+          "from": 5,
+          "to": 7
+        },
+        {
+          "from": 5,
+          "to": 0
+        },
+        {
+          "from": 5,
+          "to": 6
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 7
+        },
+        {
+          "from": 2,
+          "to": 7
+        },
+        {
+          "from": 2,
+          "to": 1
+        }
+      ],
+      "optimalMoves": 18,
+      "stars": {
+        "three": 18,
+        "two": 27
+      },
+      "metrics": {
+        "states": 2494,
+        "branchingFactor": 3.6538,
+        "deadEndRatio": 0.008,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.253,
+        "botMoveCap": 90
+      },
+      "difficulty": 68.8372,
+      "spike": false
+    },
+    {
+      "id": 23,
+      "seed": 13031,
+      "colors": 4,
+      "capacity": 4,
+      "empty": 1,
+      "lanes": [
+        {
+          "cars": [
+            1,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "cars": [
+            0,
+            3,
+            2,
+            2
+          ]
+        },
+        {
+          "cars": [
+            3,
+            1,
+            3,
+            1
+          ]
+        },
+        {
+          "cars": [
+            0,
+            0,
+            2,
+            0
+          ]
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 3
+        }
+      ],
+      "optimalMoves": 14,
+      "stars": {
+        "three": 14,
+        "two": 21
+      },
+      "metrics": {
+        "states": 33,
+        "branchingFactor": 1.4688,
+        "deadEndRatio": 0.2121,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.123,
+        "botMoveCap": 70
+      },
+      "difficulty": 72.7442,
+      "spike": false
+    },
+    {
+      "id": 24,
+      "seed": 18034,
+      "colors": 7,
+      "capacity": 4,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            5,
+            0,
+            4,
+            6
+          ]
+        },
+        {
+          "cars": [
+            3,
+            0,
+            2,
+            2
+          ]
+        },
+        {
+          "cars": [
+            4,
+            5,
+            0,
+            1
+          ]
+        },
+        {
+          "cars": [
+            3,
+            6,
+            1,
+            6
+          ]
+        },
+        {
+          "cars": [
+            1,
+            3,
+            2,
+            4
+          ]
+        },
+        {
+          "cars": [
+            0,
+            1,
+            2,
+            6
+          ]
+        },
+        {
+          "cars": [
+            5,
+            5,
+            3,
+            4
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 5,
+          "to": 7
+        },
+        {
+          "from": 5,
+          "to": 8
+        },
+        {
+          "from": 1,
+          "to": 8
+        },
+        {
+          "from": 1,
+          "to": 8
+        },
+        {
+          "from": 3,
+          "to": 7
+        },
+        {
+          "from": 0,
+          "to": 7
+        },
+        {
+          "from": 5,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "to": 0
+        },
+        {
+          "from": 4,
+          "to": 8
+        },
+        {
+          "from": 4,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 7
+        },
+        {
+          "from": 3,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 6,
+          "to": 2
+        },
+        {
+          "from": 6,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 6
+        },
+        {
+          "from": 3,
+          "to": 6
+        }
+      ],
+      "optimalMoves": 25,
+      "stars": {
+        "three": 25,
+        "two": 38
+      },
+      "metrics": {
+        "states": 11702,
+        "branchingFactor": 3.5364,
+        "deadEndRatio": 0.0148,
+        "stuckRatio": 0.0037,
+        "botWinRate": 0.258,
+        "botMoveCap": 125
+      },
+      "difficulty": 76.3721,
+      "spike": false
+    },
+    {
+      "id": 25,
+      "seed": 12036,
+      "colors": 5,
+      "capacity": 4,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            3,
+            2,
+            4,
+            4
+          ]
+        },
+        {
+          "cars": [
+            4,
+            0,
+            0,
+            3
+          ]
+        },
+        {
+          "cars": [
+            1,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "cars": [
+            1,
+            0,
+            0,
+            3
+          ]
+        },
+        {
+          "cars": [
+            3,
+            2,
+            2,
+            1
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 6
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 5
+        }
+      ],
+      "optimalMoves": 17,
+      "stars": {
+        "three": 17,
+        "two": 26
+      },
+      "metrics": {
+        "states": 642,
+        "branchingFactor": 3.3011,
+        "deadEndRatio": 0.0841,
+        "stuckRatio": 0.0,
+        "botWinRate": 0.115,
+        "botMoveCap": 85
+      },
+      "difficulty": 79.3488,
+      "spike": false
+    },
+    {
+      "id": 26,
+      "seed": 9036,
+      "colors": 5,
+      "capacity": 3,
+      "empty": 1,
+      "lanes": [
+        {
+          "cars": [
+            4,
+            3,
+            2
+          ]
+        },
+        {
+          "cars": [
+            0,
+            3,
+            0
+          ]
+        },
+        {
+          "cars": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "cars": [
+            1,
+            4,
+            1
+          ]
+        },
+        {
+          "cars": [
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "to": 3
+        },
+        {
+          "from": 4,
+          "to": 0
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 3,
+          "to": 0
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 1,
+          "to": 2
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 2
+        }
+      ],
+      "optimalMoves": 15,
+      "stars": {
+        "three": 15,
+        "two": 23
+      },
+      "metrics": {
+        "states": 47,
+        "branchingFactor": 1.3696,
+        "deadEndRatio": 0.4468,
+        "stuckRatio": 0.0638,
+        "botWinRate": 0.041,
+        "botMoveCap": 75
+      },
+      "difficulty": 81.8605,
+      "spike": false
+    },
+    {
+      "id": 27,
+      "seed": 16030,
+      "colors": 6,
+      "capacity": 3,
+      "empty": 1,
+      "lanes": [
+        {
+          "cars": [
+            3,
+            1,
+            5
+          ]
+        },
+        {
+          "cars": [
+            3,
+            0,
+            0
+          ]
+        },
+        {
+          "cars": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "cars": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "cars": [
+            0,
+            4,
+            3
+          ]
+        },
+        {
+          "cars": [
+            4,
+            2,
+            5
+          ]
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 2,
+          "to": 6
+        },
+        {
+          "from": 0,
+          "to": 6
+        },
+        {
+          "from": 5,
+          "to": 6
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 0
+        },
+        {
+          "from": 5,
+          "to": 2
+        },
+        {
+          "from": 5,
+          "to": 2
+        },
+        {
+          "from": 3,
+          "to": 5
+        },
+        {
+          "from": 3,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 4,
+          "to": 0
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 0
+        }
+      ],
+      "optimalMoves": 16,
+      "stars": {
+        "three": 16,
+        "two": 24
+      },
+      "metrics": {
+        "states": 55,
+        "branchingFactor": 1.3889,
+        "deadEndRatio": 0.4182,
+        "stuckRatio": 0.0727,
+        "botWinRate": 0.023,
+        "botMoveCap": 80
+      },
+      "difficulty": 84.8372,
+      "spike": false
+    },
+    {
+      "id": 28,
+      "seed": 15035,
+      "colors": 6,
+      "capacity": 4,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            3,
+            4,
+            4,
+            1
+          ]
+        },
+        {
+          "cars": [
+            5,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "cars": [
+            1,
+            0,
+            5,
+            4
+          ]
+        },
+        {
+          "cars": [
+            3,
+            2,
+            0,
+            2
+          ]
+        },
+        {
+          "cars": [
+            1,
+            1,
+            5,
+            3
+          ]
+        },
+        {
+          "cars": [
+            3,
+            4,
+            5,
+            2
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 3,
+          "to": 7
+        },
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 3
+        },
+        {
+          "from": 5,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 7
+        },
+        {
+          "from": 1,
+          "to": 7
+        },
+        {
+          "from": 4,
+          "to": 1
+        },
+        {
+          "from": 0,
+          "to": 4
+        },
+        {
+          "from": 5,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 2,
+          "to": 7
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 5,
+          "to": 2
+        },
+        {
+          "from": 5,
+          "to": 2
+        },
+        {
+          "from": 5,
+          "to": 3
+        }
+      ],
+      "optimalMoves": 21,
+      "stars": {
+        "three": 21,
+        "two": 32
+      },
+      "metrics": {
+        "states": 2097,
+        "branchingFactor": 3.021,
+        "deadEndRatio": 0.1192,
+        "stuckRatio": 0.0033,
+        "botWinRate": 0.07,
+        "botMoveCap": 105
+      },
+      "difficulty": 88.4651,
+      "spike": false
+    },
+    {
+      "id": 29,
+      "seed": 19035,
+      "colors": 8,
+      "capacity": 4,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            5,
+            1,
+            5,
+            6
+          ]
+        },
+        {
+          "cars": [
+            0,
+            6,
+            4,
+            2
+          ]
+        },
+        {
+          "cars": [
+            1,
+            7,
+            3,
+            0
+          ]
+        },
+        {
+          "cars": [
+            5,
+            7,
+            6,
+            4
+          ]
+        },
+        {
+          "cars": [
+            2,
+            7,
+            2,
+            3
+          ]
+        },
+        {
+          "cars": [
+            3,
+            6,
+            0,
+            3
+          ]
+        },
+        {
+          "cars": [
+            7,
+            1,
+            4,
+            2
+          ]
+        },
+        {
+          "cars": [
+            4,
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 0,
+          "to": 8
+        },
+        {
+          "from": 1,
+          "to": 9
+        },
+        {
+          "from": 6,
+          "to": 9
+        },
+        {
+          "from": 1,
+          "to": 6
+        },
+        {
+          "from": 1,
+          "to": 8
+        },
+        {
+          "from": 2,
+          "to": 1
+        },
+        {
+          "from": 5,
+          "to": 2
+        },
+        {
+          "from": 5,
+          "to": 1
+        },
+        {
+          "from": 5,
+          "to": 8
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "to": 9
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 7,
+          "to": 0
+        },
+        {
+          "from": 7,
+          "to": 2
+        },
+        {
+          "from": 7,
+          "to": 1
+        },
+        {
+          "from": 3,
+          "to": 7
+        },
+        {
+          "from": 3,
+          "to": 8
+        },
+        {
+          "from": 6,
+          "to": 7
+        },
+        {
+          "from": 6,
+          "to": 7
+        },
+        {
+          "from": 6,
+          "to": 2
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 6
+        },
+        {
+          "from": 4,
+          "to": 9
+        },
+        {
+          "from": 3,
+          "to": 6
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 2
+        },
+        {
+          "from": 0,
+          "to": 3
+        }
+      ],
+      "optimalMoves": 30,
+      "stars": {
+        "three": 30,
+        "two": 45
+      },
+      "metrics": {
+        "states": 25642,
+        "branchingFactor": 3.0112,
+        "deadEndRatio": 0.0766,
+        "stuckRatio": 0.0038,
+        "botWinRate": 0.102,
+        "botMoveCap": 150
+      },
+      "difficulty": 90.6977,
+      "spike": false
+    },
+    {
+      "id": 30,
+      "seed": 19027,
+      "colors": 8,
+      "capacity": 4,
+      "empty": 2,
+      "lanes": [
+        {
+          "cars": [
+            2,
+            7,
+            4,
+            4
+          ]
+        },
+        {
+          "cars": [
+            1,
+            0,
+            2,
+            5
+          ]
+        },
+        {
+          "cars": [
+            4,
+            3,
+            4,
+            0
+          ]
+        },
+        {
+          "cars": [
+            3,
+            5,
+            7,
+            5
+          ]
+        },
+        {
+          "cars": [
+            0,
+            2,
+            3,
+            6
+          ]
+        },
+        {
+          "cars": [
+            3,
+            6,
+            1,
+            0
+          ]
+        },
+        {
+          "cars": [
+            1,
+            6,
+            7,
+            6
+          ]
+        },
+        {
+          "cars": [
+            7,
+            5,
+            1,
+            2
+          ]
+        },
+        {
+          "cars": []
+        },
+        {
+          "cars": []
+        }
+      ],
+      "solution": [
+        {
+          "from": 4,
+          "to": 8
+        },
+        {
+          "from": 1,
+          "to": 9
+        },
+        {
+          "from": 6,
+          "to": 8
+        },
+        {
+          "from": 3,
+          "to": 9
+        },
+        {
+          "from": 6,
+          "to": 3
+        },
+        {
+          "from": 6,
+          "to": 8
+        },
+        {
+          "from": 7,
+          "to": 1
+        },
+        {
+          "from": 7,
+          "to": 6
+        },
+        {
+          "from": 7,
+          "to": 9
+        },
+        {
+          "from": 3,
+          "to": 7
+        },
+        {
+          "from": 3,
+          "to": 7
+        },
+        {
+          "from": 3,
+          "to": 9
+        },
+        {
+          "from": 3,
+          "to": 4
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 3
+        },
+        {
+          "from": 0,
+          "to": 7
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 0
+        },
+        {
+          "from": 5,
+          "to": 1
+        },
+        {
+          "from": 5,
+          "to": 6
+        },
+        {
+          "from": 5,
+          "to": 8
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "to": 5
+        },
+        {
+          "from": 4,
+          "to": 0
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 4
+        },
+        {
+          "from": 1,
+          "to": 6
+        },
+        {
+          "from": 2,
+          "to": 4
+        },
+        {
+          "from": 2,
+          "to": 3
+        },
+        {
+          "from": 2,
+          "to": 5
+        },
+        {
+          "from": 2,
+          "to": 3
+        }
+      ],
+      "optimalMoves": 31,
+      "stars": {
+        "three": 31,
+        "two": 47
+      },
+      "metrics": {
+        "states": 23816,
+        "branchingFactor": 3.0721,
+        "deadEndRatio": 0.1271,
+        "stuckRatio": 0.0009,
+        "botWinRate": 0.053,
+        "botMoveCap": 155
+      },
+      "difficulty": 94.3256,
+      "spike": false
+    }
+  ]
+}
