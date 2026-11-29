@@ -36,11 +36,35 @@ def build_parser() -> argparse.ArgumentParser:
     solve.add_argument("--algo", choices=["bfs", "astar"], default="astar")
     solve.set_defaults(func=_cmd_solve)
 
+    metrics = sub.add_parser("metrics", help="difficulty metrics of a level")
+    metrics.add_argument("level", help='level text, e.g. "AB BC CA -"')
+    metrics.add_argument("--capacity", type=int, help="lane capacity (default: longest lane)")
+    metrics.set_defaults(func=_cmd_metrics)
+
     bench = sub.add_parser("bench", help="compare BFS and A* on random levels")
     bench.add_argument("--seeds", type=int, default=5, help="random levels per tier")
     bench.add_argument("--out", help="also write the Markdown table to this file")
     bench.set_defaults(func=_cmd_bench)
     return parser
+
+
+def _print_metrics(m) -> None:
+    print(f"min moves        : {m.min_moves}")
+    print(f"reachable states : {m.states}")
+    print(f"branching factor : {m.branching_factor:.3f}")
+    print(f"dead-end ratio   : {m.dead_end_ratio:.4f}")
+    print(f"stuck ratio      : {m.stuck_ratio:.4f}")
+    print(f"bot win rate     : {m.bot_win_rate:.3f}  ({m.bot_trials} trials, cap {m.bot_move_cap} moves)")
+
+
+def _cmd_metrics(args: argparse.Namespace) -> int:
+    from .metrics import compute_metrics
+
+    lanes = parse_state(args.level)
+    capacity = args.capacity or max(len(lane) for lane in lanes)
+    print(f"level            : {format_state(lanes)}  (capacity {capacity})")
+    _print_metrics(compute_metrics(lanes, capacity))
+    return 0
 
 
 def _cmd_bench(args: argparse.Namespace) -> int:
