@@ -7,8 +7,11 @@ A level designer's question - *"is this level fair, and is it harder than the pr
 answered with a solver, an exhaustive state-space analysis and a data-driven difficulty curve
 instead of gut feeling.
 
-<!-- GIF: replace the line below with the recorded gameplay GIF, e.g. ![Gameplay](docs/gameplay.gif) -->
-> 🎬 *Gameplay GIF coming soon.* 🕹️ *Playable WebGL build: coming soon.*
+> 🕹️ *Playable WebGL build: coming soon.*
+
+| Playing level 1 (invalid move shake, 3 stars) | "Show solution": the proven optimum, step by step |
+| --- | --- |
+| ![Gameplay](docs/gameplay.gif) | ![Solution playback](docs/solution.gif) |
 
 | Level select | Level 30 (8 colors, 10 lanes) | Level complete |
 | --- | --- | --- |
