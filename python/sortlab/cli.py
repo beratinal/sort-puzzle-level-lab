@@ -56,6 +56,12 @@ def build_parser() -> argparse.ArgumentParser:
     pack.add_argument("--out", help="output path (default: Unity StreamingAssets/levels.json)")
     pack.set_defaults(func=_cmd_pack)
 
+    analyze = sub.add_parser("analyze", help="parameter sweep, charts and report into docs/")
+    analyze.add_argument("--seeds", type=int, default=6, help="levels per parameter cell")
+    analyze.add_argument("--reuse-sweep", action="store_true", help="re-render from docs/sweep.csv")
+    analyze.add_argument("--docs", help="output folder (default: repo docs/)")
+    analyze.set_defaults(func=_cmd_analyze)
+
     bench = sub.add_parser("bench", help="compare BFS and A* on random levels")
     bench.add_argument("--seeds", type=int, default=5, help="random levels per tier")
     bench.add_argument("--out", help="also write the Markdown table to this file")
@@ -115,6 +121,17 @@ def _cmd_pack(args: argparse.Namespace) -> int:
         print(f"{lv['id']:>3} {params:>7} {lv['optimalMoves']:>5} {m['botWinRate']:>6.3f} "
               f"{m['deadEndRatio']:>6.3f} {lv['difficulty']:>6.1f}{flag}")
     print(f"wrote {out}")
+    return 0
+
+
+def _cmd_analyze(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from .analysis import DOCS_DIR, run_analysis
+
+    docs = Path(args.docs) if args.docs else DOCS_DIR
+    for path in run_analysis(docs, seeds_per_cell=args.seeds, reuse_sweep=args.reuse_sweep):
+        print(f"wrote {path}")
     return 0
 
 
