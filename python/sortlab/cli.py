@@ -41,6 +41,14 @@ def build_parser() -> argparse.ArgumentParser:
     metrics.add_argument("--capacity", type=int, help="lane capacity (default: longest lane)")
     metrics.set_defaults(func=_cmd_metrics)
 
+    gen = sub.add_parser("generate", help="generate a solvable level from a seed")
+    gen.add_argument("--colors", type=int, required=True)
+    gen.add_argument("--capacity", type=int, required=True)
+    gen.add_argument("--empty", type=int, required=True)
+    gen.add_argument("--seed", type=int, default=0)
+    gen.add_argument("--min-moves", type=int, help="reject shorter levels (default 2*colors)")
+    gen.set_defaults(func=_cmd_generate)
+
     bench = sub.add_parser("bench", help="compare BFS and A* on random levels")
     bench.add_argument("--seeds", type=int, default=5, help="random levels per tier")
     bench.add_argument("--out", help="also write the Markdown table to this file")
@@ -64,6 +72,23 @@ def _cmd_metrics(args: argparse.Namespace) -> int:
     capacity = args.capacity or max(len(lane) for lane in lanes)
     print(f"level            : {format_state(lanes)}  (capacity {capacity})")
     _print_metrics(compute_metrics(lanes, capacity))
+    return 0
+
+
+def _cmd_generate(args: argparse.Namespace) -> int:
+    from .generator import GenerationError, generate_level
+    from .metrics import compute_metrics
+
+    try:
+        level = generate_level(args.colors, args.capacity, args.empty, args.seed,
+                               min_moves=args.min_moves)
+    except GenerationError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"level            : {format_state(level.lanes)}  (seed {level.seed}, "
+          f"{level.attempts} attempt(s))")
+    _print_metrics(compute_metrics(level.lanes, level.capacity))
+    print("solution         : " + ", ".join(f"{m.src}->{m.dst}" for m in level.solution))
     return 0
 
 
