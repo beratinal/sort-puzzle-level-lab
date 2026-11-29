@@ -7,7 +7,7 @@ A level designer's question - *"is this level fair, and is it harder than the pr
 answered with a solver, an exhaustive state-space analysis and a data-driven difficulty curve
 instead of gut feeling.
 
-> 🕹️ *Playable WebGL build: coming soon.*
+> 🕹️ **[Play it in your browser](https://beratinal.github.io/sort-puzzle-level-lab/)** (WebGL, ~60 MB download)
 
 | Playing level 1 (invalid move shake, 3 stars) | "Show solution": the proven optimum, step by step |
 | --- | --- |
@@ -158,6 +158,11 @@ Level text notation: lanes separated by spaces, letters are colors from bottom t
 ### Unity client (Unity 6000.5)
 Open `unity-client/` in Unity Hub and press **Play** - the scene is built entirely from code.
 Controls: tap/click a lane to pick up its top car, tap another lane to drop it. `Ctrl+Z` undo, `R` restart, `Esc` menu.
+
+Build the WebGL version (published to the `gh-pages` branch):
+```bash
+Unity -batchmode -quit -projectPath unity-client -buildTarget WebGL -executeMethod BuildScripts.BuildWebGL
+```
 
 Run the EditMode tests headless (84 tests):
 ```bash
