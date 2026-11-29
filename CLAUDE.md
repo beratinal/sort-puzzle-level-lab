@@ -13,15 +13,32 @@ Target audience: level design and product teams at mobile puzzle studios.
 - Lane order does not matter: states are canonicalized (lanes sorted) for search.
 
 ## Folder layout
-- `python/` – level lab (package `sortlab`, tests in `python/tests`, venv in `python/.venv`)
-- `unity-client/` – Unity 6 (6000.5.3f1) 2D project; level pack JSON lives in
-  `unity-client/Assets/StreamingAssets/`
-- `docs/` – generated charts and documentation assets
-- `notes/` – local only (gitignored): learning notes, project plan, personal instructions
+- `python/sortlab/` – level lab: engine, solver (BFS), astar, bench, metrics, generator, pack,
+  analysis, cli. Tests in `python/tests`, venv in `python/.venv`.
+- `unity-client/` – Unity 6 (6000.5.3f1) 2D URP project. Level pack: `Assets/StreamingAssets/levels.json`
+  (written by `python -m sortlab pack`, never edited by hand).
+  - `Assets/Scripts/Core` – asmdef `SortPuzzle.Core`, `noEngineReferences: true` (pure C# rules,
+    GameSession, SolutionPlayer, StarRating, JSON DTOs + mapper). Mirrors `engine.py`.
+  - `Assets/Scripts/Runtime` – asmdef `SortPuzzle.Runtime`: bootstrap (`RuntimeInitializeOnLoadMethod`),
+    procedural sprites, BoardView, LevelController, uGUI + TextMeshPro UI.
+  - `Assets/Tests/EditMode` – rule parity tests + replay of every level's optimal solution.
+  - `Assets/Scenes/Main.unity` is intentionally empty: everything is built from code.
+- `docs/` – generated charts, benchmark, analysis report, screenshots
+- `notes/` – local only (gitignored): learning notes, project plan, architecture notes, personal instructions
 
 ## Commands
-- Tests: `python/.venv/Scripts/python.exe -m pytest` (run from `python/`)
+- Python tests: `python/.venv/Scripts/python.exe -m pytest` (run from `python/`)
+- CLI: `python -m sortlab solve|metrics|generate|bench|pack|analyze` (run from `python/`)
+- Unity tests (close the Editor first; never combine `-quit` with `-runTests`; check `total` in the XML):
+  `Unity.exe -batchmode -nographics -projectPath unity-client -runTests -testPlatform EditMode
+  -assemblyNames SortPuzzle.Tests.EditMode -testResults unity-client/TestResults-EditMode.xml -logFile unity-client/Logs/editmode-tests.log`
 - Python 3.13 is used locally; code must stay compatible with Python 3.11+.
+
+## Unity gotchas (verified in this project)
+- Domain reload is disabled: no mutable statics; destroy runtime-created textures/materials.
+- Only the new Input System is active: never use `UnityEngine.Input` or `StandaloneInputModule`.
+- Sprites use the always-included `Sprites/Default` shader (URP sprite materials are editor-only references).
+- Machine locale is tr-TR: format numbers with `CultureInfo.InvariantCulture`.
 
 ## Conventions
 - Code, comments, commit messages, README and game UI text: English.

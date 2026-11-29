@@ -1,37 +1,175 @@
 # Sort Puzzle Level Lab
 
-Generate sort-puzzle levels, **prove** they are solvable, **measure** their difficulty
-with data, and play them in a Unity client.
+Generate sort-puzzle levels, **prove** they are solvable, **measure** their difficulty with
+data, and play them in a Unity 6 client.
 
-> Work in progress. Sections below will be filled in as the project grows.
+A level designer's question - *"is this level fair, and is it harder than the previous one?"* -
+answered with a solver, an exhaustive state-space analysis and a data-driven difficulty curve
+instead of gut feeling.
+
+<!-- GIF: replace the line below with the recorded gameplay GIF, e.g. ![Gameplay](docs/gameplay.gif) -->
+> 🎬 *Gameplay GIF coming soon.* 🕹️ *Playable WebGL build: coming soon.*
+
+| Level select | Level 30 (8 colors, 10 lanes) | Level complete |
+| --- | --- | --- |
+| ![Level select](docs/screenshot-menu.png) | ![Level 30](docs/screenshot-level30.png) | ![Complete](docs/screenshot-complete.png) |
+
+---
 
 ## The puzzle
-- N lanes, each with capacity K; C colors with exactly K cars per color.
-- At the start, C lanes are full and E lanes are empty (N = C + E).
-- A move takes the top car of a lane and drops it onto an empty lane or onto a car of
-  the same color that still has room.
+- **N lanes**, each with capacity **K**; **C colors** with exactly K cars per color.
+- At the start, C lanes are full and **E lanes are empty** (N = C + E).
+- A move takes the **top car** of a lane and drops it onto an empty lane, or onto a car of
+  the same color in a lane that still has room.
 - The level is solved when every lane is either a full single-color lane or empty.
 
-## Repository layout
-| Folder | Contents |
-| --- | --- |
-| `python/` | Level lab: engine, solvers (BFS, A*), metrics, generator, level pack export |
-| `unity-client/` | Unity 6 2D client that plays the exported level pack |
-| `docs/` | Charts and analysis output |
+## Architecture
 
-## Getting started (Python 3.11+)
+```mermaid
+flowchart LR
+    subgraph PY["Python level lab (python/sortlab)"]
+        ENG["engine<br/>rules, canonical states"]
+        BFS["solver (BFS)<br/>optimal path + lifting"]
+        AST["astar<br/>admissible heuristic"]
+        MET["metrics<br/>state graph, dead ends,<br/>random bot"]
+        GEN["generator<br/>seeded, solvable"]
+        PACK["pack<br/>difficulty score, ramp,<br/>spike detection"]
+        ANA["analysis<br/>sweep, eta², charts"]
+        ENG --> BFS --> AST
+        ENG --> MET
+        AST --> GEN --> PACK
+        MET --> PACK
+        MET --> ANA
+    end
+    JSON[("levels.json<br/>StreamingAssets")]
+    DOCS[("docs/<br/>charts + reports")]
+    subgraph UN["Unity 6 client (unity-client)"]
+        CORE["SortPuzzle.Core<br/>pure C#: Rules, GameSession,<br/>SolutionPlayer, StarRating"]
+        RT["SortPuzzle.Runtime<br/>bootstrap, procedural view,<br/>input, UI"]
+        TEST["EditMode tests<br/>rule parity + replay of<br/>all 30 optimal solutions"]
+        RT --> CORE
+        TEST --> CORE
+    end
+    PACK --> JSON --> RT
+    JSON --> TEST
+    ANA --> DOCS
+```
+
+The same rules exist twice - `engine.py` and `Rules.cs` - and the EditMode tests prove they
+agree: the C# tests mirror the Python tests case by case, and every optimal solution found by
+the Python solver is replayed with the C# rules and must finish in exactly the optimal number
+of moves.
+
+## Difficulty metrics
+
+| Metric | Definition |
+| --- | --- |
+| **Min moves** | Length of an optimal solution (BFS / A*). |
+| **Branching factor** | Mean number of *distinct* useful moves per reachable non-solved state (lane-order symmetries and no-op moves removed). |
+| **Dead-end ratio** | Share of reachable states from which the goal can no longer be reached. Computed exactly by a reverse BFS from the goal over the full state graph (retrograde analysis). |
+| **Random bot win rate** | A player that picks uniformly among distinct moves; 1000 seeded games, a game is lost when stuck or after 5 x optimal moves. |
+| **Difficulty score** | `100 x (0.4 P(min moves) + 0.4 P(1 - bot win rate) + 0.2 P(dead-end ratio))`, where P is the percentile rank inside the candidate pool. |
+
+Exact numbers are possible because the reachable state space is small once states are
+canonicalized: even 8 colors x 4 cars with 3 empty lanes stays below ~500k states.
+
+**Solver speed** ([docs/benchmark.md](docs/benchmark.md)): A* with an admissible, consistent
+heuristic expands up to ~150x fewer states than BFS and returns the same optimum on every level.
+
+## Results
+
+### Difficulty curve of the 30-level pack
+![Difficulty curve](docs/difficulty_curve.png)
+
+### What drives difficulty
+![Parameter sensitivity](docs/parameter_sensitivity.png)
+![Parameter importance](docs/parameter_importance.png)
+
+### Metric distributions (216-level sweep)
+![Metric distributions](docs/metric_distributions.png)
+
+Full tables: [docs/analysis.md](docs/analysis.md) · raw data: [docs/sweep.csv](docs/sweep.csv)
+
+## Key findings
+1. **Color count drives overall difficulty** (eta² = 0.52 on the score, 0.61 on solution length).
+   Capacity is a distant second.
+2. **Empty lanes control risk, not length.** The number of empty lanes explains 61% of the
+   variance in dead ends but only 3% of solution length. With one empty lane, 6-43% of reachable
+   states are dead ends; with three, none are.
+3. **More freedom is not always easier.** Going from 1 to 2 empty lanes makes levels much easier
+   for an unguided player, but going from 2 to 3 makes the random bot *worse*: there are no traps,
+   but there is so much room to wander that it runs out of moves.
+4. **Long is not the same as hard.** One-empty-lane levels are short but punishing; the difficulty
+   score therefore combines length, failure rate and dead ends.
+5. **Ordering by board size creates spikes.** The same 30 levels ordered by lane count produce
+   11 difficulty spikes; the data-driven ramp produces none.
+
+## How a level designer would use this
+1. **Generate candidates** for a target board: `python -m sortlab generate --colors 6 --capacity 4 --empty 2 --seed 42`
+   prints the layout, its optimal solution and all metrics.
+2. **Check a hand-made level**: `python -m sortlab metrics "ABCD BDCA CADB DBAC - -"` tells you whether
+   it is solvable, how long the optimum is and how punishing it is (dead ends, bot win rate).
+3. **Tune the knobs with the findings**: add colors to make a level longer, remove an empty lane
+   to make mistakes costly, keep the third empty lane for "relaxing" levels.
+4. **Build a pack**: `python -m sortlab pack` generates ~200 candidates, scores them and picks a
+   smooth 30-level ramp. The spike detector flags any level whose step up is more than twice
+   the average step - useful when a designer reorders levels by hand.
+5. **Play it**: open the Unity project and press Play; "Show solution" replays the proven optimum.
+
+## Design decisions (draft)
+> *Draft - to be rewritten in my own words.*
+
+- **Canonical states.** Lane order does not matter, so states are sorted before hashing. This
+  removes up to N! duplicate states and turns "is it solved?" into one equality check.
+- **Exact metrics over sampling.** Because the canonical state space is small, every metric is
+  computed on the full reachable graph instead of being estimated.
+- **Rank-based difficulty score.** Metrics have different units and skewed distributions;
+  percentile ranks keep one outlier from dominating and make the weights read as shares of influence.
+- **Bot move cap = 5 x optimal.** The win rate is very sensitive to the cap; it is fixed relative to
+  the optimum and exported with the pack.
+- **Proof travels with the level.** Every exported level carries its optimal solution, so Unity can
+  replay it and the tests can verify it.
+- **Pure C# core.** Game rules live in an assembly that cannot reference UnityEngine, which keeps them
+  unit-testable and mirrors the Python engine.
+- **Everything from code.** The scene file is empty; sprites are generated with signed-distance
+  functions, the palette is colorblind-friendly (Okabe-Ito) and every color has its own symbol.
+
+## Getting started
+
+### Python level lab (Python 3.11+)
 ```bash
 cd python
 python -m venv .venv
 .venv/Scripts/activate        # Windows; use `source .venv/bin/activate` elsewhere
 pip install -r requirements.txt
-python -m pytest
+python -m pytest              # 118 tests
+
+python -m sortlab solve "ABC ABC ABC - -"      # optimal solution (A* by default)
+python -m sortlab metrics "AB BC CA -"         # difficulty metrics of one level
+python -m sortlab bench --out ../docs/benchmark.md
+python -m sortlab pack                         # writes unity-client/Assets/StreamingAssets/levels.json
+python -m sortlab analyze                      # sweep + charts into docs/
+```
+Level text notation: lanes separated by spaces, letters are colors from bottom to top, `-` is an empty lane.
+
+### Unity client (Unity 6000.5)
+Open `unity-client/` in Unity Hub and press **Play** - the scene is built entirely from code.
+Controls: tap/click a lane to pick up its top car, tap another lane to drop it. `Ctrl+Z` undo, `R` restart, `Esc` menu.
+
+Run the EditMode tests headless (84 tests):
+```bash
+Unity -batchmode -nographics -projectPath unity-client -runTests -testPlatform EditMode \
+      -testResults TestResults-EditMode.xml
 ```
 
-Solve a level (lanes bottom -> top, `-` = empty lane):
-```bash
-python -m sortlab solve "ABC ABC ABC - -"
-# min moves : 8
-#     1. lane 0 -> lane 3
-#     ...
-```
+## Repository layout
+| Folder | Contents |
+| --- | --- |
+| `python/sortlab/` | `engine`, `solver`, `astar`, `bench`, `metrics`, `generator`, `pack`, `analysis`, `cli` |
+| `python/tests/` | pytest suite (hand-verified tiny levels, exhaustive heuristic checks, pack contract) |
+| `unity-client/Assets/Scripts/Core/` | Pure C# rules, session, solution player, JSON mapping |
+| `unity-client/Assets/Scripts/Runtime/` | Bootstrap, procedural board view, input, UI |
+| `unity-client/Assets/Tests/EditMode/` | Rule parity and level pack replay tests |
+| `docs/` | Charts, benchmark and analysis reports |
+
+All visuals are generated from code; no third-party game names, logos or art are used.
