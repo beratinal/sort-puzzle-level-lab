@@ -49,6 +49,13 @@ def build_parser() -> argparse.ArgumentParser:
     gen.add_argument("--min-moves", type=int, help="reject shorter levels (default 2*colors)")
     gen.set_defaults(func=_cmd_generate)
 
+    pack = sub.add_parser("pack", help="build the level pack and export it to Unity")
+    pack.add_argument("--size", type=int, default=30)
+    pack.add_argument("--seeds", type=int, default=12, help="candidate seeds per tier")
+    pack.add_argument("--base-seed", type=int, default=2025)
+    pack.add_argument("--out", help="output path (default: Unity StreamingAssets/levels.json)")
+    pack.set_defaults(func=_cmd_pack)
+
     bench = sub.add_parser("bench", help="compare BFS and A* on random levels")
     bench.add_argument("--seeds", type=int, default=5, help="random levels per tier")
     bench.add_argument("--out", help="also write the Markdown table to this file")
@@ -89,6 +96,25 @@ def _cmd_generate(args: argparse.Namespace) -> int:
           f"{level.attempts} attempt(s))")
     _print_metrics(compute_metrics(level.lanes, level.capacity))
     print("solution         : " + ", ".join(f"{m.src}->{m.dst}" for m in level.solution))
+    return 0
+
+
+def _cmd_pack(args: argparse.Namespace) -> int:
+    from pathlib import Path
+
+    from .pack import DEFAULT_PACK_PATH, build_pack
+
+    out = Path(args.out) if args.out else DEFAULT_PACK_PATH
+    pack = build_pack(size=args.size, seeds_per_tier=args.seeds, base_seed=args.base_seed,
+                      out_path=out)
+    print(f"{'id':>3} {'C,K,E':>7} {'moves':>5} {'win':>6} {'dead':>6} {'score':>6}")
+    for lv in pack["levels"]:
+        m = lv["metrics"]
+        params = f"{lv['colors']},{lv['capacity']},{lv['empty']}"
+        flag = "  SPIKE" if lv["spike"] else ""
+        print(f"{lv['id']:>3} {params:>7} {lv['optimalMoves']:>5} {m['botWinRate']:>6.3f} "
+              f"{m['deadEndRatio']:>6.3f} {lv['difficulty']:>6.1f}{flag}")
+    print(f"wrote {out}")
     return 0
 
 
