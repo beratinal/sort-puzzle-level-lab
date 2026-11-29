@@ -1,0 +1,6 @@
+# Runtime
+matplotlib>=3.8
+numpy>=1.26
+
+# Development / testing
+pytest>=8.0

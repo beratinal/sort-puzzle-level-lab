@@ -1,0 +1,52 @@
+# ---------- Personal / local ----------
+notes/
+
+# ---------- Python ----------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------- Unity (unity-client/) ----------
+unity-client/[Ll]ibrary/
+unity-client/[Tt]emp/
+unity-client/[Oo]bj/
+unity-client/[Bb]uild/
+unity-client/[Bb]uilds/
+unity-client/[Ll]ogs/
+unity-client/[Uu]ser[Ss]ettings/
+unity-client/[Mm]emoryCaptures/
+unity-client/[Rr]ecordings/
+unity-client/Assets/Plugins/Editor/JetBrains*
+unity-client/.vs/
+unity-client/.idea/
+unity-client/.vscode/
+unity-client/*.csproj
+unity-client/*.sln
+unity-client/*.slnx
+unity-client/*.user
+unity-client/*.pidb
+unity-client/*.booproj
+unity-client/*.svd
+unity-client/*.pdb
+unity-client/*.mdb
+unity-client/*.opendb
+unity-client/*.VC.db
+unity-client/*.apk
+unity-client/*.aab
+unity-client/*.unitypackage
+unity-client/sysinfo.txt
+unity-client/crashlytics-build.properties
+unity-client/TestResults*.xml
+
+# ---------- OS / editors ----------
+.DS_Store
+Thumbs.db
+.vs/
+.idea/
