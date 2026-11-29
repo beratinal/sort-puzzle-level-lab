@@ -51,3 +51,4 @@ unity-client/TestResults*.xml
 Thumbs.db
 .vs/
 .idea/
+.diagram-design

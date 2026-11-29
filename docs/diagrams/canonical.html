@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Three screens, one puzzle state</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Geist', system-ui, sans-serif; background: #f6f7f9; color: #171a21; padding: 3rem 2rem; }
+  .frame { max-width: 1000px; width: 100%; margin: 0 auto; }
+  .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+             text-transform: uppercase; color: #4a5468; margin-bottom: 0.5rem; }
+  h1 { font-family: 'Instrument Serif', serif; font-size: 2rem; font-weight: 400; letter-spacing: -0.02em;
+       line-height: 1.15; margin-bottom: 1.5rem; }
+  svg { width: 100%; display: block; }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Concept · Canonical states</p>
+<h1>Three screens, one puzzle state</h1>
+<svg viewBox="0 0 1000 376" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="canonical-title canonical-desc">
+<title id="canonical-title">Three screens, one puzzle state</title>
+<desc id="canonical-desc">Three lane orders of the same puzzle are sorted into one canonical state, so the search stores and explores it once.</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a5468"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f80ed"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0e7a5f"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f6f7f9"/>
+<path d="M 240,96 H 288 Q 296,96 296,104 V 160 Q 296,168 304,168 H 352" fill="none" stroke="#4a5468" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="240" y1="184" x2="352" y2="184" stroke="#4a5468" stroke-width="1.2" marker-end="url(#arrow)"/>
+<path d="M 240,272 H 288 Q 296,272 296,264 V 208 Q 296,200 304,200 H 352" fill="none" stroke="#4a5468" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="520" y1="184" x2="584" y2="184" stroke="#2f80ed" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="532" y="164" width="36" height="12" rx="2" fill="#f6f7f9"/><text x="550" y="173" fill="#2f80ed" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">SAME</text>
+<line x1="752" y1="184" x2="816" y2="184" stroke="#4a5468" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="756" y="164" width="48" height="12" rx="2" fill="#f6f7f9"/><text x="780" y="173" fill="#7a8396" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">1 NODE</text>
+<rect x="40" y="64" width="200" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="40" y="64" width="200" height="64" rx="6" fill="rgba(74,84,104,0.10)" stroke="#7a8396" stroke-width="1"/>
+<rect x="48" y="72" width="32" height="12" rx="2" fill="transparent" stroke="rgba(122,131,150,0.40)" stroke-width="0.8"/>
+<text x="64" y="81" fill="#7a8396" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VIEW</text>
+<text x="140" y="102" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Layout on screen A</text>
+<text x="140" y="118" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">[AB] [BA] [ - ]</text>
+<rect x="40" y="152" width="200" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="40" y="152" width="200" height="64" rx="6" fill="rgba(74,84,104,0.10)" stroke="#7a8396" stroke-width="1"/>
+<rect x="48" y="160" width="32" height="12" rx="2" fill="transparent" stroke="rgba(122,131,150,0.40)" stroke-width="0.8"/>
+<text x="64" y="169" fill="#7a8396" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VIEW</text>
+<text x="140" y="190" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Layout on screen B</text>
+<text x="140" y="206" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">[ - ] [AB] [BA]</text>
+<rect x="40" y="240" width="200" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="40" y="240" width="200" height="64" rx="6" fill="rgba(74,84,104,0.10)" stroke="#7a8396" stroke-width="1"/>
+<rect x="48" y="248" width="32" height="12" rx="2" fill="transparent" stroke="rgba(122,131,150,0.40)" stroke-width="0.8"/>
+<text x="64" y="257" fill="#7a8396" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VIEW</text>
+<text x="140" y="278" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Layout on screen C</text>
+<text x="140" y="294" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">[BA] [ - ] [AB]</text>
+<rect x="352" y="152" width="168" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="352" y="152" width="168" height="64" rx="6" fill="#ffffff" stroke="#171a21" stroke-width="1"/>
+<rect x="360" y="160" width="32" height="12" rx="2" fill="transparent" stroke="rgba(23,26,33,0.40)" stroke-width="0.8"/>
+<text x="376" y="169" fill="#171a21" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STEP</text>
+<text x="436" y="190" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Sort the lanes</text>
+<text x="436" y="206" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">tuple(sorted(lanes))</text>
+<rect x="584" y="152" width="168" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="584" y="152" width="168" height="64" rx="6" fill="rgba(47,128,237,0.08)" stroke="#2f80ed" stroke-width="1"/>
+<rect x="592" y="160" width="28" height="12" rx="2" fill="transparent" stroke="rgba(47,128,237,0.50)" stroke-width="0.8"/>
+<text x="606" y="169" fill="#2f80ed" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">KEY</text>
+<text x="668" y="190" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Canonical state</text>
+<text x="668" y="206" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">( - , AB , BA )</text>
+<rect x="816" y="152" width="144" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="816" y="152" width="144" height="64" rx="6" fill="rgba(23,26,33,0.05)" stroke="#4a5468" stroke-width="1"/>
+<rect x="824" y="160" width="40" height="12" rx="2" fill="transparent" stroke="rgba(74,84,104,0.50)" stroke-width="0.8"/>
+<text x="844" y="169" fill="#4a5468" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+<text x="888" y="190" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Visited set</text>
+<text x="888" y="206" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">hash lookup O(1)</text>
+<line x1="40" y1="336" x2="960" y2="336" stroke="rgba(23,26,33,0.10)" stroke-width="0.8"/>
+<text x="40" y="352" fill="#4a5468" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="120" y="344" width="14" height="10" rx="2" fill="rgba(74,84,104,0.10)" stroke="#7a8396" stroke-width="1"/>
+<text x="140" y="352" fill="#4a5468" font-size="8.5" font-family="'Geist', sans-serif">What the player sees</text>
+<rect x="272" y="344" width="14" height="10" rx="2" fill="#ffffff" stroke="#171a21" stroke-width="1"/>
+<text x="292" y="352" fill="#4a5468" font-size="8.5" font-family="'Geist', sans-serif">Transformation</text>
+<rect x="396" y="344" width="14" height="10" rx="2" fill="rgba(47,128,237,0.08)" stroke="#2f80ed" stroke-width="1"/>
+<text x="416" y="352" fill="#4a5468" font-size="8.5" font-family="'Geist', sans-serif">Search key</text>
+<rect x="500" y="344" width="14" height="10" rx="2" fill="rgba(23,26,33,0.05)" stroke="#4a5468" stroke-width="1"/>
+<text x="520" y="352" fill="#4a5468" font-size="8.5" font-family="'Geist', sans-serif">Search memory</text>
+</svg>
+</div>
+</body>
+</html>

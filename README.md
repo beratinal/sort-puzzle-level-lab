@@ -28,6 +28,10 @@ instead of gut feeling.
 
 ## Architecture
 
+![System overview](docs/diagrams/architecture.png)
+
+<details><summary>Same view as a Mermaid diagram</summary>
+
 ```mermaid
 flowchart LR
     subgraph PY["Python level lab (python/sortlab)"]
@@ -57,6 +61,10 @@ flowchart LR
     JSON --> TEST
     ANA --> DOCS
 ```
+
+</details>
+
+![Level pipeline](docs/diagrams/pipeline.png)
 
 The same rules exist twice - `engine.py` and `Rules.cs` - and the EditMode tests prove they
 agree: the C# tests mirror the Python tests case by case, and every optimal solution found by
@@ -119,23 +127,49 @@ Full tables: [docs/analysis.md](docs/analysis.md) · raw data: [docs/sweep.csv](
    the average step - useful when a designer reorders levels by hand.
 5. **Play it**: open the Unity project and press Play; "Show solution" replays the proven optimum.
 
-## Design decisions (draft)
-> *Draft - to be rewritten in my own words.*
+## Design decisions
 
-- **Canonical states.** Lane order does not matter, so states are sorted before hashing. This
-  removes up to N! duplicate states and turns "is it solved?" into one equality check.
-- **Exact metrics over sampling.** Because the canonical state space is small, every metric is
-  computed on the full reachable graph instead of being estimated.
-- **Rank-based difficulty score.** Metrics have different units and skewed distributions;
-  percentile ranks keep one outlier from dominating and make the weights read as shares of influence.
-- **Bot move cap = 5 x optimal.** The win rate is very sensitive to the cap; it is fixed relative to
-  the optimum and exported with the pack.
-- **Proof travels with the level.** Every exported level carries its optimal solution, so Unity can
-  replay it and the tests can verify it.
-- **Pure C# core.** Game rules live in an assembly that cannot reference UnityEngine, which keeps them
-  unit-testable and mirrors the Python engine.
-- **Everything from code.** The scene file is empty; sprites are generated with signed-distance
-  functions, the palette is colorblind-friendly (Okabe-Ito) and every color has its own symbol.
+1. **Offline level lab, lightweight game client.** All the heavy work (generating, solving and
+   scoring levels) happens in Python before the game runs. Unity only reads one file,
+   `levels.json`. This keeps the game simple and fast, and it is close to how real studios
+   separate level tools from the game itself.
+
+2. **Canonical states.** The order of the lanes does not change the puzzle, so I sort the lanes
+   before hashing a state. This removes up to N! duplicate states from the search and turns
+   "is it solved?" into a single equality check.
+
+3. **BFS as the source of truth, A\* for speed.** BFS always finds the shortest solution, so I
+   use it as the reference. A\* with an admissible and consistent heuristic finds the same
+   optimum while expanding up to ~150x fewer states. The benchmark checks that both return the
+   same result on every level.
+
+4. **Exact metrics instead of sampling.** After canonicalization, even the largest boards stay
+   below ~500k reachable states. That is small enough to analyze the full state graph, so dead
+   ends are counted exactly with a reverse BFS from the goal, not estimated.
+
+5. **Rank-based difficulty score.** Solution length, bot win rate and dead-end ratio use
+   different units and have skewed distributions. Converting each one to a percentile rank
+   before combining them stops a single outlier from dominating, and the weights (40/40/20)
+   can be read directly as shares of influence.
+
+6. **Bot move cap = 5 x optimal.** The random bot's win rate depends heavily on how many moves
+   it is allowed. I tie the cap to each level's optimal solution so that levels of different
+   sizes are compared fairly, and I export the cap with the pack.
+
+7. **Data-driven ramp with spike detection.** I order the pack by difficulty score instead of
+   board size. Any level whose step up is more than twice the average step is flagged as a
+   spike, which also helps when a designer reorders levels by hand.
+
+8. **The proof travels with the level.** Every exported level carries its optimal solution.
+   Unity can replay it with "Show solution", and the tests can verify it.
+
+9. **Pure C# rules, tested against Python.** The game rules live in an assembly that cannot
+   reference UnityEngine, so they are easy to unit test. The EditMode tests mirror the Python
+   tests and replay all 30 optimal solutions with the C# rules, which proves both engines agree.
+
+10. **Everything generated from code, accessible by default.** The scene file is empty and all
+    sprites are drawn with signed-distance functions, so the project has no art dependencies.
+    The palette is colorblind-friendly (Okabe-Ito) and every color also has its own symbol.
 
 ## Getting started
 

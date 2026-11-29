@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From a random deal to a verified, playable level</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Geist', system-ui, sans-serif; background: #f6f7f9; color: #171a21; padding: 3rem 2rem; }
+  .frame { max-width: 1000px; width: 100%; margin: 0 auto; }
+  .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+             text-transform: uppercase; color: #4a5468; margin-bottom: 0.5rem; }
+  h1 { font-family: 'Instrument Serif', serif; font-size: 2rem; font-weight: 400; letter-spacing: -0.02em;
+       line-height: 1.15; margin-bottom: 1.5rem; }
+  svg { width: 100%; display: block; }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Process · Level pipeline</p>
+<h1>From a random deal to a verified, playable level</h1>
+<svg viewBox="0 0 1000 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="pipeline-title pipeline-desc">
+<title id="pipeline-title">From a random deal to a verified, playable level</title>
+<desc id="pipeline-desc">Process diagram of nine steps: deal, prove with A*, measure, score, select a 30-level ramp, check spikes, export JSON, verify in C#, and play; unsolvable or too-short deals loop back to a new deal.</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a5468"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f80ed"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0e7a5f"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f6f7f9"/>
+<path d="M 308,104 V 80 Q 308,72 300,72 H 124 Q 116,72 116,80 V 104" fill="none" stroke="#4a5468" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+<rect x="160" y="52" width="96" height="12" rx="2" fill="#f6f7f9"/><text x="208" y="61" fill="#7a8396" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">RETRY NEXT DEAL</text>
+<line x1="192" y1="136" x2="232" y2="136" stroke="#4a5468" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="384" y1="136" x2="424" y2="136" stroke="#4a5468" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="576" y1="136" x2="616" y2="136" stroke="#4a5468" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="768" y1="136" x2="808" y2="136" stroke="#2f80ed" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<line x1="884" y1="168" x2="884" y2="264" stroke="#2f80ed" stroke-width="1.2" marker-end="url(#arrow-accent)"/>
+<rect x="892" y="208" width="64" height="12" rx="2" fill="#f6f7f9"/><text x="924" y="217" fill="#2f80ed" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.06em">30 LEVELS</text>
+<line x1="808" y1="296" x2="768" y2="296" stroke="#4a5468" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="616" y1="296" x2="576" y2="296" stroke="#4a5468" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="424" y1="296" x2="384" y2="296" stroke="#4a5468" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="40" y="104" width="152" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="40" y="104" width="152" height="64" rx="6" fill="#ffffff" stroke="#171a21" stroke-width="1"/>
+<rect x="48" y="112" width="32" height="12" rx="2" fill="transparent" stroke="rgba(23,26,33,0.40)" stroke-width="0.8"/>
+<text x="64" y="121" fill="#171a21" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STEP</text>
+<text x="184" y="132" fill="rgba(23,26,33,0.07)" font-size="24" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">01</text>
+<text x="116" y="142" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Deal</text>
+<text x="116" y="158" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">seeded shuffle</text>
+<rect x="232" y="104" width="152" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="232" y="104" width="152" height="64" rx="6" fill="#ffffff" stroke="#171a21" stroke-width="1"/>
+<rect x="240" y="112" width="32" height="12" rx="2" fill="transparent" stroke="rgba(23,26,33,0.40)" stroke-width="0.8"/>
+<text x="256" y="121" fill="#171a21" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STEP</text>
+<text x="376" y="132" fill="rgba(23,26,33,0.07)" font-size="24" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">02</text>
+<text x="308" y="142" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Prove</text>
+<text x="308" y="158" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">A* optimum or reject</text>
+<rect x="424" y="104" width="152" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="424" y="104" width="152" height="64" rx="6" fill="#ffffff" stroke="#171a21" stroke-width="1"/>
+<rect x="432" y="112" width="32" height="12" rx="2" fill="transparent" stroke="rgba(23,26,33,0.40)" stroke-width="0.8"/>
+<text x="448" y="121" fill="#171a21" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STEP</text>
+<text x="568" y="132" fill="rgba(23,26,33,0.07)" font-size="24" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">03</text>
+<text x="500" y="142" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Measure</text>
+<text x="500" y="158" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">graph · bot ×1000</text>
+<rect x="616" y="104" width="152" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="616" y="104" width="152" height="64" rx="6" fill="#ffffff" stroke="#171a21" stroke-width="1"/>
+<rect x="624" y="112" width="32" height="12" rx="2" fill="transparent" stroke="rgba(23,26,33,0.40)" stroke-width="0.8"/>
+<text x="640" y="121" fill="#171a21" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STEP</text>
+<text x="760" y="132" fill="rgba(23,26,33,0.07)" font-size="24" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">04</text>
+<text x="692" y="142" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Score</text>
+<text x="692" y="158" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">rank 40/40/20</text>
+<rect x="808" y="104" width="152" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="808" y="104" width="152" height="64" rx="6" fill="rgba(47,128,237,0.08)" stroke="#2f80ed" stroke-width="1"/>
+<rect x="816" y="112" width="32" height="12" rx="2" fill="transparent" stroke="rgba(47,128,237,0.50)" stroke-width="0.8"/>
+<text x="832" y="121" fill="#2f80ed" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STEP</text>
+<text x="952" y="132" fill="rgba(47,128,237,0.14)" font-size="24" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">05</text>
+<text x="884" y="142" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Select ramp</text>
+<text x="884" y="158" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">30 of ~200</text>
+<rect x="808" y="264" width="152" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="808" y="264" width="152" height="64" rx="6" fill="#ffffff" stroke="#171a21" stroke-width="1"/>
+<rect x="816" y="272" width="32" height="12" rx="2" fill="transparent" stroke="rgba(23,26,33,0.40)" stroke-width="0.8"/>
+<text x="832" y="281" fill="#171a21" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STEP</text>
+<text x="952" y="292" fill="rgba(23,26,33,0.07)" font-size="24" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">06</text>
+<text x="884" y="302" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Spike check</text>
+<text x="884" y="318" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">step &gt; 2× average</text>
+<rect x="616" y="264" width="152" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="616" y="264" width="152" height="64" rx="6" fill="rgba(23,26,33,0.05)" stroke="#4a5468" stroke-width="1"/>
+<rect x="624" y="272" width="32" height="12" rx="2" fill="transparent" stroke="rgba(74,84,104,0.50)" stroke-width="0.8"/>
+<text x="640" y="281" fill="#4a5468" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STEP</text>
+<text x="760" y="292" fill="rgba(23,26,33,0.07)" font-size="24" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">07</text>
+<text x="692" y="302" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Export</text>
+<text x="692" y="318" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">JSON + solution</text>
+<rect x="424" y="264" width="152" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="424" y="264" width="152" height="64" rx="6" fill="rgba(47,128,237,0.08)" stroke="#2f80ed" stroke-width="1"/>
+<rect x="432" y="272" width="32" height="12" rx="2" fill="transparent" stroke="rgba(47,128,237,0.50)" stroke-width="0.8"/>
+<text x="448" y="281" fill="#2f80ed" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STEP</text>
+<text x="568" y="292" fill="rgba(47,128,237,0.14)" font-size="24" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">08</text>
+<text x="500" y="302" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Verify in C#</text>
+<text x="500" y="318" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">replay every level</text>
+<rect x="232" y="264" width="152" height="64" rx="6" fill="#f6f7f9"/>
+<rect x="232" y="264" width="152" height="64" rx="6" fill="rgba(74,84,104,0.10)" stroke="#7a8396" stroke-width="1"/>
+<rect x="240" y="272" width="32" height="12" rx="2" fill="transparent" stroke="rgba(122,131,150,0.40)" stroke-width="0.8"/>
+<text x="256" y="281" fill="#7a8396" font-size="7" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.08em">STEP</text>
+<text x="376" y="292" fill="rgba(23,26,33,0.07)" font-size="24" font-weight="600" font-family="'Geist Mono', monospace" text-anchor="end">09</text>
+<text x="308" y="302" fill="#171a21" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Play</text>
+<text x="308" y="318" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">Unity client</text>
+<line x1="40" y1="360" x2="960" y2="360" stroke="rgba(23,26,33,0.10)" stroke-width="0.8"/>
+<text x="40" y="376" fill="#4a5468" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="120" y="368" width="14" height="10" rx="2" fill="rgba(47,128,237,0.08)" stroke="#2f80ed" stroke-width="1"/>
+<text x="140" y="376" fill="#4a5468" font-size="8.5" font-family="'Geist', sans-serif">Key step</text>
+<rect x="212" y="368" width="14" height="10" rx="2" fill="#ffffff" stroke="#171a21" stroke-width="1"/>
+<text x="232" y="376" fill="#4a5468" font-size="8.5" font-family="'Geist', sans-serif">Python step</text>
+<rect x="320" y="368" width="14" height="10" rx="2" fill="rgba(23,26,33,0.05)" stroke="#4a5468" stroke-width="1"/>
+<text x="340" y="376" fill="#4a5468" font-size="8.5" font-family="'Geist', sans-serif">Artifact</text>
+<rect x="412" y="368" width="14" height="10" rx="2" fill="rgba(74,84,104,0.10)" stroke="#7a8396" stroke-width="1"/>
+<text x="432" y="376" fill="#4a5468" font-size="8.5" font-family="'Geist', sans-serif">Player-facing</text>
+<line x1="532" y1="373" x2="546" y2="373" stroke="#4a5468" stroke-width="1" stroke-dasharray="4,3"/>
+<text x="552" y="376" fill="#4a5468" font-size="8.5" font-family="'Geist', sans-serif">Rejection loop</text>
+</svg>
+</div>
+</body>
+</html>

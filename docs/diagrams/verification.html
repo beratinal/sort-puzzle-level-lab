@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How each claim is checked</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Geist', system-ui, sans-serif; background: #f6f7f9; color: #171a21; padding: 3rem 2rem; }
+  .frame { max-width: 1000px; width: 100%; margin: 0 auto; }
+  .eyebrow { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+             text-transform: uppercase; color: #4a5468; margin-bottom: 0.5rem; }
+  h1 { font-family: 'Instrument Serif', serif; font-size: 2rem; font-weight: 400; letter-spacing: -0.02em;
+       line-height: 1.15; margin-bottom: 1.5rem; }
+  svg { width: 100%; display: block; }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">Layer stack · Verification</p>
+<h1>How each claim is checked</h1>
+<svg viewBox="0 0 1000 496" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="verification-title verification-desc">
+<title id="verification-title">How each claim is checked</title>
+<desc id="verification-desc">Layer stack of six verification levels, from hand-checked unit tests and exhaustive heuristic proofs up to C#/Python parity tests and build smoke tests.</desc>
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4a5468"/></marker>
+  <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2f80ed"/></marker>
+  <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0e7a5f"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#f6f7f9"/>
+<line x1="76" y1="416" x2="76" y2="84" stroke="#4a5468" stroke-width="1.2" marker-end="url(#arrow)"/>
+<text x="40" y="68" fill="#7a8396" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">CLOSER TO THE PLAYER</text>
+<text x="40" y="436" fill="#7a8396" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.06em">CHEAPEST · FASTEST</text>
+<rect x="120" y="80" width="840" height="56" fill="#ffffff" stroke="rgba(23,26,33,0.25)" stroke-width="1"/>
+<text x="144" y="112" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">L6</text>
+<text x="196" y="113" fill="#171a21" font-size="16" font-weight="600" font-family="'Geist', sans-serif">Build smoke tests</text>
+<text x="936" y="112" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">Windows player + WebGL in a browser</text>
+<rect x="120" y="136" width="840" height="56" fill="rgba(47,128,237,0.08)" stroke="#2f80ed" stroke-width="1"/>
+<text x="144" y="168" fill="#2f80ed" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">L5</text>
+<text x="196" y="169" fill="#171a21" font-size="16" font-weight="600" font-family="'Geist', sans-serif">C# ↔ Python parity</text>
+<text x="936" y="168" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">84 EditMode tests · 30 solutions replayed</text>
+<rect x="120" y="192" width="840" height="56" fill="#ffffff" stroke="rgba(23,26,33,0.25)" stroke-width="1"/>
+<text x="144" y="224" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">L4</text>
+<text x="196" y="225" fill="#171a21" font-size="16" font-weight="600" font-family="'Geist', sans-serif">Level pack contract</text>
+<text x="936" y="224" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">schema · replay · byte-identical rebuild</text>
+<rect x="120" y="248" width="840" height="56" fill="#eceef2" stroke="rgba(23,26,33,0.25)" stroke-width="1"/>
+<text x="144" y="280" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">L3</text>
+<text x="196" y="281" fill="#171a21" font-size="16" font-weight="600" font-family="'Geist', sans-serif">BFS = A* cross-check</text>
+<text x="936" y="280" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">60 random levels + benchmark tiers</text>
+<rect x="120" y="304" width="840" height="56" fill="#ffffff" stroke="rgba(23,26,33,0.25)" stroke-width="1"/>
+<text x="144" y="336" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">L2</text>
+<text x="196" y="337" fill="#171a21" font-size="16" font-weight="600" font-family="'Geist', sans-serif">Exhaustive heuristic proof</text>
+<text x="936" y="336" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">every state: h ≤ true distance, consistent</text>
+<rect x="120" y="360" width="840" height="56" fill="#eceef2" stroke="rgba(23,26,33,0.25)" stroke-width="1"/>
+<text x="144" y="392" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" letter-spacing="0.14em">L1</text>
+<text x="196" y="393" fill="#171a21" font-size="16" font-weight="600" font-family="'Geist', sans-serif">Unit tests on tiny levels</text>
+<text x="936" y="392" fill="#4a5468" font-size="9" font-family="'Geist Mono', monospace" text-anchor="end">pytest · min moves proven by hand</text>
+<line x1="40" y1="456" x2="960" y2="456" stroke="rgba(23,26,33,0.10)" stroke-width="0.8"/>
+<text x="40" y="472" fill="#4a5468" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+<rect x="120" y="464" width="14" height="10" rx="2" fill="rgba(47,128,237,0.08)" stroke="#2f80ed" stroke-width="1"/>
+<text x="140" y="472" fill="#4a5468" font-size="8.5" font-family="'Geist', sans-serif">Cross-language proof</text>
+<rect x="272" y="464" width="14" height="10" rx="2" fill="#ffffff" stroke="#171a21" stroke-width="1"/>
+<text x="292" y="472" fill="#4a5468" font-size="8.5" font-family="'Geist', sans-serif">Test layer</text>
+</svg>
+</div>
+</body>
+</html>
